@@ -21,29 +21,31 @@ test.each([
   ["Asistente administrativo", 2000000, "L-V"], ["Técnico de medios tecnológicos", 2200000, "L-V"],
   ["Tecnólogo de medios tecnológicos", 2500000, "L-V"], ["Supervisor de medios tecnológicos", 3200000, "2x2x2"],
   ["Auxiliar de tecnología", 2200000, "L-V"], ["Auxiliar de operaciones", 2000000, "L-V"],
-])("%s conserva el neto de %i al discriminar el devengado y las deducciones", (position, net, schedule) => {
-  const result = payslipDetails(person, { ...profile, position }, "2026-11", fixedDate);
+].flatMap(([position, net, schedule]) => ["1", "2"].map((half) => [position, net, schedule, half])))("%s conserva el neto de %i con programación %s en la quincena %s", (position, net, schedule, half) => {
+  const result = payslipDetails(person, { ...profile, position }, "2026-10", fixedDate, half);
   expect(result.monthlyNet).toBe(net);
   expect(result.net).toBe(net / 2);
-  expect(result.half).toBe("1");
+  expect(result.half).toBe(half);
   expect(result.schedule.code).toBe(schedule);
   expect(result.deductionStatus).toBe("Salud y pensión descontadas en esta quincena");
-  expect(result.health).toBe(Math.round(result.gross * 0.02));
-  expect(result.pension).toBe(Math.round(result.gross * 0.02));
+  expect(result.healthPercent).toBe(4);
+  expect(result.pensionPercent).toBe(4);
+  expect(result.health).toBe(Math.round(result.gross * 0.04));
+  expect(result.pension).toBe(Math.round(result.gross * 0.04));
   expect(result.deductions).toBe(result.health + result.pension);
   expect(result.gross - result.deductions).toBe(net / 2);
 });
 
 test("Laura conserva asignación mensual de 3.200.000 y recibe 1.600.000 en cada quincena", () => {
-  expect(payrollBreakdown(1600000)).toEqual({ gross: 1666666, health: 33333, pension: 33333,
-    deductions: 66666, net: 1600000, healthPercent: 2, pensionPercent: 2 });
+  expect(payrollBreakdown(1600000)).toEqual({ gross: 1739130, health: 69565, pension: 69565,
+    deductions: 139130, net: 1600000, healthPercent: 4, pensionPercent: 4 });
   for (const half of ["1", "2"]) {
     const result = payslipDetails(person, profile, "2026-10", fixedDate, half);
-    expect(result).toMatchObject({ monthlyNet: 3200000, gross: 1666666, health: 33333, pension: 33333, net: 1600000, half });
+    expect(result).toMatchObject({ monthlyNet: 3200000, gross: 1739130, health: 69565, pension: 69565, net: 1600000, half });
     expect(result.payment).toMatchObject({ method: "Transferencia bancaria", bank: "Bancolombia", destination: "Cuenta del empleado" });
   }
   expect(payslipDetails(person, profile, "2026-10", fixedDate).monthlyNet).toBe(3200000);
-  expect(payrollBreakdown(1300000)).toMatchObject({ gross: 1354166, deductions: 54166, net: 1300000 });
+  expect(payrollBreakdown(1300000)).toMatchObject({ gross: 1413044, health: 56522, pension: 56522, deductions: 113044, net: 1300000 });
   for (const value of [0, -1, 3200000.5, "3200000", Number.MAX_SAFE_INTEGER]) expect(() => payrollBreakdown(value)).toThrow();
 });
 
@@ -52,8 +54,8 @@ test("el redondeo al peso mantiene devengado menos descuentos igual a neto en l�
     const result = payrollBreakdown(net);
     expect(Number.isSafeInteger(result.gross)).toBe(true);
     expect(result.gross - result.health - result.pension).toBe(net);
-    expect(result.health).toBe(Math.round(result.gross * 0.02));
-    expect(result.pension).toBe(Math.round(result.gross * 0.02));
+    expect(result.health).toBe(Math.round(result.gross * 0.04));
+    expect(result.pension).toBe(Math.round(result.gross * 0.04));
   }
 });
 
@@ -112,7 +114,8 @@ test("JWT exige sesión y el servidor usa únicamente el perfil del empleado aut
   const own = await request(app).get(`/api/documentos/nomina?period=${period}`).set("Authorization", ana.token);
   expect(own.status).toBe(200);
   expect(own.headers["cache-control"]).toContain("no-store");
-  expect(own.body).toMatchObject({ name: "Ana Torres", document: "52418936", monthlyNet: 2600000, net: 1300000, period });
+  expect(own.body).toMatchObject({ name: "Ana Torres", document: "52418936", monthlyNet: 2600000, net: 1300000, period,
+    gross: 1413044, healthPercent: 4, pensionPercent: 4, health: 56522, pension: 56522, deductions: 113044 });
   expect((await request(app).get(`/api/documentos/nomina?period=${period}&user=${laura.user.id}`).set("Authorization", ana.token)).status).toBe(400);
   expect((await request(app).get(`/api/documentos/nomina/pdf?period=${period}&net=9999999`).set("Authorization", ana.token)).status).toBe(400);
   expect((await request(app).get("/api/documentos/nomina?period[$ne]=null").set("Authorization", ana.token)).status).toBe(400);
@@ -128,11 +131,12 @@ test("PDF personal contiene logo, período, programación y neto exacto; no dupl
   expect(response.headers["content-disposition"]).toContain(`desprendible-nomina-${period}-Q${half}-93357137.pdf`);
   expect(response.body.subarray(0, 5).toString()).toBe("%PDF-");
   const text = pdfText(response.body);
-  for (const value of ["Laura Gómez", "93357137", "Supervisor", "3.200.000", "1.666.666", "33.333", "66.666", "1.600.000",
-    "ASIGNACIÓN MENSUAL NETA", "DEVENGADO", "DEDUCCIONES", "TOTAL A PAGAR", "Salud (2 %)", "Pensión (2 %)",
+  for (const value of ["Laura Gómez", "93357137", "Supervisor", "3.200.000", "1.739.130", "69.565", "139.130", "1.600.000",
+    "ASIGNACIÓN MENSUAL NETA", "DEVENGADO", "DEDUCCIONES", "TOTAL A PAGAR", "Salud (4 %)", "Pensión (4 %)",
     "2x2x2", "Bancolombia", "Transferencia bancaria", "Sin validación bancaria"])
     expect(text).toContain(value);
   expect(text).not.toContain("3.600.000");
+  expect(text).not.toContain("2 %");
   expect(response.body.toString("latin1")).toContain("/Subtype /Image");
 });
 

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Corrección de los desprendibles SESHA: salud 4 % y pensión 4 % en cada quincena, conservando los netos mensuales acordados.">
+  <title>SESHA APP | Corrección de nómina quincenal</title>
+  <style>
+    :root{color-scheme:light;--navy:#142c45;--teal:#087f80;--ink:#26374a;--muted:#526477;--line:#d5e2eb}*{box-sizing:border-box}body{margin:0;background:#f3f7fa;color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}header{background:var(--navy);color:white;padding:40px 24px}.wrap,main{max-width:960px;margin:auto}header small{color:#8be1d9}h1{line-height:1.2;font-size:clamp(2rem,5vw,3rem)}main{padding:24px}h2{color:var(--navy)}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:24px}.notice{background:#e7f1f4;border-left:4px solid var(--teal);padding:16px 22px}.table-scroll{overflow:auto}table{width:100%;border-collapse:collapse}caption{text-align:left;font-weight:700;margin:12px 0}th,td{padding:12px;border-bottom:1px solid var(--line);text-align:left}thead th{background:var(--navy);color:white}.amount{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}tfoot{font-weight:700;background:#e7f1f4}a{color:#076b73}a:focus-visible{outline:3px solid #d88900;outline-offset:4px}footer{color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+  </style>
+</head>
+<body>
+  <header><div class="wrap"><small>Proyecto SENA · SESHA APP · 2 de diciembre de 2026</small><h1>Corrección de nómina quincenal</h1><p>Salud 4 % y pensión 4 % en cada quincena. Se mantienen los sueldos netos mensuales preestablecidos.</p></div></header>
+  <main>
+    <article class="card">
+      <h2>Cómo queda el cálculo</h2>
+      <p>El neto de cada quincena conserva la mitad del neto mensual asignado al cargo. Para obtenerlo, SESHA calcula un devengado y descuenta el 4 % de salud y el 4 % de pensión sobre ese devengado, redondeando cada aporte al peso.</p>
+      <p class="notice"><strong>Las mismas tasas se aplican en la primera y en la segunda quincena.</strong> Los porcentajes no se dividen nuevamente entre dos. El cambio aumenta el devengado y los aportes mostrados; conserva el neto acordado.</p>
+      <p><code>Devengado - salud - pensión = neto quincenal</code></p>
+      <div class="table-scroll"><table>
+        <caption>Ejemplo de supervisor · COP · Igual en ambas quincenas</caption>
+        <thead><tr><th scope="col">Concepto</th><th scope="col" class="amount">Valor</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Asignación mensual neta</th><td class="amount">$3.200.000</td></tr>
+          <tr><th scope="row">Devengado quincenal calculado</th><td class="amount">$1.739.130</td></tr>
+          <tr><th scope="row">Salud (4 %)</th><td class="amount">$69.565</td></tr>
+          <tr><th scope="row">Pensión (4 %)</th><td class="amount">$69.565</td></tr>
+          <tr><th scope="row">Total deducciones</th><td class="amount">$139.130</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Total a pagar por quincena</th><td class="amount">$1.600.000</td></tr></tfoot>
+      </table></div>
+      <p>Para un guarda de seguridad, el neto mensual sigue siendo $2.600.000 y el quincenal $1.300.000: devengado $1.413.044, salud $56.522, pensión $56.522 y deducciones $113.044.</p>
+      <p>La pantalla de Documentos y los PDF generados por la aplicación usan la misma liquidación. La tabla de netos por cargo se conserva en la <a href="https://github.com/alexriver101219/PROYECTO_SENA/blob/main/NOMINA.md">documentación de nómina</a>.</p>
+    </article>
+    <article class="card">
+      <h2>Documentos anteriores</h2>
+      <p>Esta corrección sustituye las tasas del 2 % y sus ejemplos de devengado y deducciones en los informes, manuales, presentación y guía fechados el 15/11/2026. Esos archivos se conservan como evidencia de aquella versión y deben leerse junto con esta actualización.</p>
+      <p>La aplicación no confirma transferencias bancarias ni liquida automáticamente recargos, horas extra o novedades. El devengado mostrado se calcula desde el neto acordado.</p>
+      <p><a href="verificacion.json">Consultar verificación de la corrección</a></p>
+    </article>
+    <footer><p><a href="../../index.html">Volver al portal del proyecto</a> · <a href="https://sesha-app.vercel.app">Abrir SESHA APP</a> · <a href="https://github.com/alexriver101219/PROYECTO_SENA">Repositorio de GitHub</a></p></footer>
+  </main>
+</body>
+</html>

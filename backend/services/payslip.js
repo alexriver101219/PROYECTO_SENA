@@ -5,7 +5,7 @@ const { dateInBogota, hireDate, longDate } = require("../utils/dates");
 const { payrollForPosition, healthPercent, pensionPercent, payment } = require("../config/payroll");
 const { payrollPeriod } = require("./payrollPeriods");
 
-const scopeNote = "Base calculada desde el neto acordado. Tasas del 2 % solicitadas para este comprobante; no sustituye la liquidación legal de aportes. Sin validación bancaria ni liquidación de novedades.";
+const scopeNote = `Base calculada desde el neto acordado. Salud ${healthPercent} % y pensión ${pensionPercent} % sobre el devengado de cada quincena, con redondeo individual al peso. Sin validación bancaria ni liquidación de novedades.`;
 const formatCOP = (amount) => "$ " + new Intl.NumberFormat("es-CO", { maximumFractionDigits: 0 }).format(amount);
 
 function payrollBreakdown(net) {

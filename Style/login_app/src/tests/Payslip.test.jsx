@@ -13,11 +13,11 @@ test("Documentos discrimina devengado y descuentos conservando el total y descar
   await screen.findByText(/2\.600\.000/);
   for (const header of ["Devengado", "Deducciones", "Total a pagar"])
     expect(screen.getByRole("columnheader", { name: header })).toBeInTheDocument();
-  expect(screen.getByRole("rowheader", { name: "Salud (2 %)" })).toBeInTheDocument();
-  expect(screen.getByRole("rowheader", { name: "Pensión (2 %)" })).toBeInTheDocument();
-  expect(screen.getAllByText(/1\.354\.166/)).toHaveLength(2);
-  expect(screen.getAllByText(/27\.083/)).toHaveLength(2);
-  expect(screen.getByText(/^\$\s*54\.166$/u)).toBeInTheDocument();
+  expect(screen.getByRole("rowheader", { name: "Salud (4 %)" })).toBeInTheDocument();
+  expect(screen.getByRole("rowheader", { name: "Pensión (4 %)" })).toBeInTheDocument();
+  expect(screen.getAllByText(/1\.413\.044/)).toHaveLength(2);
+  expect(screen.getAllByText(/56\.522/)).toHaveLength(2);
+  expect(screen.getByText(/^\$\s*113\.044$/u)).toBeInTheDocument();
   expect(screen.getByText(/1\.300\.000/)).toBeInTheDocument();
   expect(screen.getByText(/Bancolombia/)).toBeInTheDocument();
   expect(screen.queryByText(/2\.392\.000/)).not.toBeInTheDocument();
@@ -34,8 +34,8 @@ test("cambiar período deshabilita la descarga hasta recibir la nueva liquidaci�
   fireEvent.change(screen.getByLabelText("Período de nómina"), { target: { value: "2026-10" } });
   expect(screen.getByRole("button", { name: "Descargar desprendible de nómina" })).toBeDisabled();
   const details = { period: "2026-10", half: "2", periodStart: "2026-10-16", periodEnd: "2026-10-31", monthlyNet: 3200000,
-    gross: 1666666, health: 33333, pension: 33333, deductions: 66666,
-    healthPercent: 2, pensionPercent: 2, net: 1600000, deductionStatus: "Salud y pensión descontadas en esta quincena",
+    gross: 1739130, health: 69565, pension: 69565, deductions: 139130,
+    healthPercent: 4, pensionPercent: 4, net: 1600000, deductionStatus: "Salud y pensión descontadas en esta quincena",
     payment: { method: "Transferencia bancaria", bank: "Bancolombia" },
     schedule: { code: "2x2x2", label: "Turnos" }, scopeNote: "Neto mensual" };
   resolveNew({ data: details });

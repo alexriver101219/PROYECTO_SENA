@@ -22,7 +22,7 @@ const netByPosition = new Map(amounts.flatMap(([net, schedule, positions]) =>
   positions.map((position) => [normalizePosition(position), { net, schedule }])));
 const payrollForPosition = (position) => netByPosition.get(normalizePosition(position));
 
-// Tasas solicitadas para este comprobante, sobre el devengado QUINCENAL.
-// No se presentan como los porcentajes ordinarios de una planilla PILA.
+// Salud y pensión: 4 % cada una sobre el devengado de CADA quincena.
+// El devengado se calcula para conservar el neto mensual acordado.
 const payment = { method: "Transferencia bancaria", bank: "Bancolombia", destination: "Cuenta del empleado", source: "Informado por SESHA" };
-module.exports = { payrollForPosition, healthPercent: 2, pensionPercent: 2, payment };
+module.exports = { payrollForPosition, healthPercent: 4, pensionPercent: 4, payment };

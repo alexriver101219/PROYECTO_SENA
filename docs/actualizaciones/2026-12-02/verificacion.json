@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-02",
+  "scope": "Corrección de salud y pensión por quincena conservando los sueldos netos preestablecidos",
+  "healthPercent": 4,
+  "pensionPercent": 4,
+  "contributionBasis": "Devengado de cada quincena",
+  "monthlyNetAssignmentsUnchanged": true,
+  "bothFortnightsVerified": true,
+  "supervisor": {
+    "monthlyNet": 3200000,
+    "gross": 1739130,
+    "health": 69565,
+    "pension": 69565,
+    "deductions": 139130,
+    "net": 1600000
+  },
+  "securityGuard": {
+    "monthlyNet": 2600000,
+    "gross": 1413044,
+    "health": 56522,
+    "pension": 56522,
+    "deductions": 113044,
+    "net": 1300000
+  },
+  "localValidation": {
+    "node": "24.22.3",
+    "lint": "passed",
+    "backendTestsPassed": 119,
+    "frontendTestsPassed": 33,
+    "productionBuild": "passed",
+    "dependencyAuditVulnerabilities": 0,
+    "pdfContentAssertions": "passed",
+    "pdfVisualReview": "passed; one A4 page; synthetic employee"
+  },
+  "historicalDocuments": "Los archivos del 15/11/2026 conservan la configuración anterior; nomina.html sustituye sus tasas y ejemplos de nómina.",
+  "bankTransferVerified": false
+}
