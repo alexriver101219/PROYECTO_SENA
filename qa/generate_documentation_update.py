@@ -284,7 +284,7 @@ manual_meta = {'date': DATE, 'title': 'Manual de usuario de SESHA APP', 'file': 
     'currentSections': ['Acceso y contraseña', 'Constancia y PDF', 'Desprendible quincenal', 'Permisos y ajuste de nómina', 'Revisión administrativa', 'Ayuda y seguridad'],
     'historicalScreenshotsDate': '2026-11-14', 'newBrowserVisualReview': False}
 if not TECHNICAL_ONLY:
-    (MANUAL / 'verificacion-entrega.json').write_text(json.dumps(manual_meta, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    (MANUAL / 'verificacion-entrega.json').write_text(json.dumps(manual_meta, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
 
 # La parte vigente va primero. La entrega de 36 páginas se incorpora íntegra
 # como anexo histórico rotulado, sin reescribir resultados ni eliminar fallos.

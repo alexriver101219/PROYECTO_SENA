@@ -31,7 +31,7 @@ def digest(file):
 
 
 def write_json(file, value):
-    file.write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    file.write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
 
 
 def main():
@@ -77,14 +77,14 @@ def main():
     guide = guide.replace('Fecha de preparación: 15 de noviembre de 2026.',
         'Preparación original: 15 de noviembre de 2026. Revisión de nómina: 2 de diciembre de 2026.')
     assert not re.search(r'1\.666\.666|33\.333|2\s*%', guide)
-    (PUBLIC / 'guia-ensayo.html').write_text(guide, encoding='utf-8')
+    (PUBLIC / 'guia-ensayo.html').write_text(guide, encoding='utf-8', newline='\n')
 
     with zipfile.ZipFile(PUBLIC / 'SESHA-paquete-exposicion.zip') as previous:
         readme = previous.read('SESHA-exposicion/LEEME-EXPOSICION.txt').decode('utf-8')
     revision_note = 'Revisión de nómina 02/12/2026: salud 4 % y pensión 4 % por quincena, conservando los netos acordados.\n'
     if revision_note not in readme:
         readme += '\n' + revision_note
-    (OUT / 'LEEME-EXPOSICION.txt').write_text(readme, encoding='utf-8')
+    (OUT / 'LEEME-EXPOSICION.txt').write_text(readme, encoding='utf-8', newline='\n')
     with zipfile.ZipFile(OUT / 'SESHA-paquete-exposicion.zip', 'w', zipfile.ZIP_DEFLATED) as package:
         for name in ['SESHA-sustentacion-final.pptx', 'SESHA-sustentacion-final.pdf', 'guia-ensayo.html']:
             package.write(PUBLIC / name, 'SESHA-exposicion/' + name)

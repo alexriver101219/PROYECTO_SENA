@@ -16,18 +16,18 @@
     },
     {
       "file": "presentacion/2026-11-15/guia-ensayo.html",
-      "bytes": 16063,
-      "sha256": "e4ca7cf938f2fd4659a63b54433ee68d25a6e82dca8f7080eabd389c602958ea"
+      "bytes": 16044,
+      "sha256": "fe1ea14b211b4288c633d4aee873f6ce50757c8857354583e09aecaf861dad06"
     },
     {
       "file": "presentacion/2026-11-15/revision-seguridad.json",
-      "bytes": 1154,
-      "sha256": "80aee20ee2597849fde752367503094a8874bf8942b7f69d29abac3894f5e7d3"
+      "bytes": 1119,
+      "sha256": "9fc11b4c17b77e0ea91ca07a94a69cbc75ab5f3c925f79cd7370495081f5a309"
     },
     {
       "file": "presentacion/2026-11-15/SESHA-paquete-exposicion.zip",
-      "bytes": 10351627,
-      "sha256": "f82b20d17286ca8ac9fba5abec7d3e6f4fda4698f0f49410d28675fbc1bf9514"
+      "bytes": 10351621,
+      "sha256": "1284ddeb32b6cfb67b99463632d2bb0498b0827478d387d39ef91f197718f223"
     },
     {
       "file": "presentacion/2026-11-15/SESHA-sustentacion-final.pdf",
@@ -41,8 +41,8 @@
     },
     {
       "file": "presentacion/2026-11-15/archivos.json",
-      "bytes": 1095,
-      "sha256": "02f4155dd3a9ce20911598fce6618fd9f3f3f8096b5ddc3894f701c6eac75bba"
+      "bytes": 1059,
+      "sha256": "68fcc49a6aa22c37d7d5b48833e0dd4e3d62f1c43fcb06dc8b6349bed075ac87"
     },
     {
       "file": "informes/2026-11-15/documento.json",
@@ -51,8 +51,8 @@
     },
     {
       "file": "manual/2026-11-15/verificacion-entrega.json",
-      "bytes": 819,
-      "sha256": "df1b2e16b21bfafac9a2bbf643e91f2365af557073927b773a9350ae4bd87906"
+      "bytes": 796,
+      "sha256": "7ce325c1670410e81d06695a474ac097ef51b612ac7fd31f240409dcf681ffdb"
     }
   ],
   "historicalQualityResults": "Las campañas de k6, ZAP y pruebas HTTP conservan sus fechas y resultados originales. No se repitieron para esta revisión documental."

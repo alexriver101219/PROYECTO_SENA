@@ -7,18 +7,18 @@
   "files": [
     {
       "file": "guia-ensayo.html",
-      "bytes": 16063,
-      "sha256": "e4ca7cf938f2fd4659a63b54433ee68d25a6e82dca8f7080eabd389c602958ea"
+      "bytes": 16044,
+      "sha256": "fe1ea14b211b4288c633d4aee873f6ce50757c8857354583e09aecaf861dad06"
     },
     {
       "file": "revision-seguridad.json",
-      "bytes": 1154,
-      "sha256": "80aee20ee2597849fde752367503094a8874bf8942b7f69d29abac3894f5e7d3"
+      "bytes": 1119,
+      "sha256": "9fc11b4c17b77e0ea91ca07a94a69cbc75ab5f3c925f79cd7370495081f5a309"
     },
     {
       "file": "SESHA-paquete-exposicion.zip",
-      "bytes": 10351627,
-      "sha256": "f82b20d17286ca8ac9fba5abec7d3e6f4fda4698f0f49410d28675fbc1bf9514"
+      "bytes": 10351621,
+      "sha256": "1284ddeb32b6cfb67b99463632d2bb0498b0827478d387d39ef91f197718f223"
     },
     {
       "file": "SESHA-sustentacion-final.pdf",
