@@ -32,6 +32,15 @@
     "pdfContentAssertions": "passed",
     "pdfVisualReview": "passed; one A4 page; synthetic employee"
   },
-  "historicalDocuments": "Los archivos del 15/11/2026 conservan la configuración anterior; nomina.html sustituye sus tasas y ejemplos de nómina.",
-  "bankTransferVerified": false
+  "historicalDocuments": "Informe técnico, manual, presentación, notas y guía corregidos al 02/12/2026. Los anexos históricos y resultados de calidad conservan sus fechas originales.",
+  "bankTransferVerified": false,
+  "documentRevision": {
+    "date": "2026-12-02",
+    "manifest": "documentos.json",
+    "publicFileCount": 10,
+    "technicalReportPages": 46,
+    "manualPages": 12,
+    "presentationSlides": 22,
+    "offlinePackageUpdated": true
+  }
 }

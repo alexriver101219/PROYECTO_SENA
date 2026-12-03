@@ -1,0 +1,59 @@
+{
+  "revisionDate": "2026-12-02",
+  "healthPercent": 4,
+  "pensionPercent": 4,
+  "monthlyNetAssignmentsUnchanged": true,
+  "files": [
+    {
+      "file": "informes/2026-11-15/informe-tecnico-consolidado-sesha.pdf",
+      "bytes": 1376799,
+      "sha256": "385bfff0e31574bca13459047a1e966fdea69388f480d47c09d6e650ac0e73d3"
+    },
+    {
+      "file": "manual/2026-11-15/manual-usuario-sesha.pdf",
+      "bytes": 280329,
+      "sha256": "09898fa1a8c0c3bc71df92a7f3cb6ec8adf926ae0359778e1abeb18a28c44674"
+    },
+    {
+      "file": "presentacion/2026-11-15/guia-ensayo.html",
+      "bytes": 16063,
+      "sha256": "e4ca7cf938f2fd4659a63b54433ee68d25a6e82dca8f7080eabd389c602958ea"
+    },
+    {
+      "file": "presentacion/2026-11-15/revision-seguridad.json",
+      "bytes": 1154,
+      "sha256": "80aee20ee2597849fde752367503094a8874bf8942b7f69d29abac3894f5e7d3"
+    },
+    {
+      "file": "presentacion/2026-11-15/SESHA-paquete-exposicion.zip",
+      "bytes": 10351627,
+      "sha256": "f82b20d17286ca8ac9fba5abec7d3e6f4fda4698f0f49410d28675fbc1bf9514"
+    },
+    {
+      "file": "presentacion/2026-11-15/SESHA-sustentacion-final.pdf",
+      "bytes": 8573694,
+      "sha256": "c2ba7a675c4a0465c8af55649c2cf641835c02a0e67d01f99eb8f4f61c572b65"
+    },
+    {
+      "file": "presentacion/2026-11-15/SESHA-sustentacion-final.pptx",
+      "bytes": 2089790,
+      "sha256": "da4f5899ea6594545e8499e463434731abaae8f5ccbcba50ab519997056fa496"
+    },
+    {
+      "file": "presentacion/2026-11-15/archivos.json",
+      "bytes": 1095,
+      "sha256": "02f4155dd3a9ce20911598fce6618fd9f3f3f8096b5ddc3894f701c6eac75bba"
+    },
+    {
+      "file": "informes/2026-11-15/documento.json",
+      "bytes": 1304,
+      "sha256": "fcda59fe9e7d5e228dcc15c03a39a3881f9e56b6862658450a02a2712f1228c8"
+    },
+    {
+      "file": "manual/2026-11-15/verificacion-entrega.json",
+      "bytes": 819,
+      "sha256": "df1b2e16b21bfafac9a2bbf643e91f2365af557073927b773a9350ae4bd87906"
+    }
+  ],
+  "historicalQualityResults": "Las campañas de k6, ZAP y pruebas HTTP conservan sus fechas y resultados originales. No se repitieron para esta revisión documental."
+}

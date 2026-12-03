@@ -179,4 +179,27 @@ assert evidence['requests']['temporaryRecordsRemoved']
 assert evidence['localTests']['total'] == sum(evidence['localTests'][field] for field in ['backend', 'frontend', 'http'])
 assert evidence['currentBrowserVisualCheck']['completed'] is False
 assert evidence['historicalEvidence']['newK6Run'] and evidence['historicalEvidence']['newZAPRun']
-print('Archivos locales verificados: enlaces, copias PDF, evidencia y patrones de secretos. Sin publicación remota.')
+payroll_revision = ROOT / 'docs/actualizaciones/2026-12-02/documentos.json'
+if payroll_revision.exists():
+    revision = json.loads(payroll_revision.read_text(encoding='utf-8'))
+    assert revision['healthPercent'] == revision['pensionPercent'] == 4
+    for item in revision['files']:
+        file = (ROOT / 'docs' / item['file']).resolve()
+        assert file.is_relative_to(ROOT / 'docs')
+        assert file.stat().st_size == item['bytes']
+        assert hashlib.sha256(file.read_bytes()).hexdigest() == item['sha256']
+    manual_text = '\n'.join(page.extract_text() or '' for page in PdfReader(LATEST_MANUAL / current_manual['file']).pages)
+    technical_text = '\n'.join(page.extract_text() or '' for page in PdfReader(technical_pdf).pages[:technical['currentPages']])
+    for text in [manual_text, technical_text]:
+        for value in ['1.739.130', '69.565', '139.130', '1.600.000', '4 %', '02/12']:
+            assert value in text, value
+        assert not re.search(r'1\.666\.666|33\.333|(?<!\d)2\s*%', text)
+    with zipfile.ZipFile(PRESENTATION / 'SESHA-sustentacion-final.pptx') as package:
+        text = '\n'.join(package.read(name).decode('utf-8') for name in package.namelist() if name.endswith('.xml'))
+        for value in ['1.739.130', '69.565 cada una', '1.600.000', '139.130', '4 %']:
+            assert value in text, value
+        assert not re.search(r'1\.666\.666|33\.333|(?<!\d)2\s*%', text)
+    guide = (PRESENTATION / 'guia-ensayo.html').read_text(encoding='utf-8')
+    assert '1.739.130' in guide and '139.130' in guide and '4 %' in guide
+    assert not re.search(r'1\.666\.666|33\.333|(?<!\d)2\s*%', guide)
+print('Archivos locales verificados: enlaces, copias PDF, evidencia, nómina y patrones de secretos. Sin publicación remota.')

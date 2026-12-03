@@ -36,6 +36,18 @@ for (const file of ["manual-usuario-sesha.pdf", "verificacion-entrega.json"]) ad
 });
 additional.push({ file: `actualizaciones/${documentationDate}/verificacion.json`, route: `actualizaciones/${documentationDate}/verificacion.json`,
   local: path.join(root, "docs/actualizaciones", documentationDate, "verificacion.json") });
+const payrollRevision = "actualizaciones/2026-12-02";
+const payrollManifest = path.join(root, "docs", payrollRevision, "documentos.json");
+if (fs.existsSync(payrollManifest)) {
+  const revision = JSON.parse(fs.readFileSync(payrollManifest, "utf8"));
+  assert.equal(revision.healthPercent, 4);
+  assert.equal(revision.pensionPercent, 4);
+  const routes = [...revision.files.map((item) => item.file), ...["documentos.json", "verificacion.json", "nomina.html"].map((file) => `${payrollRevision}/${file}`)];
+  for (const route of routes) {
+    assert.ok(!route.includes("..") && !path.isAbsolute(route));
+    if (!additional.some((item) => item.route === route)) additional.push({ file: route, route, local: path.join(root, "docs", route) });
+  }
+}
 const digest = (bytes) => crypto.createHash("sha256").update(bytes).digest("hex");
 const records = [];
 async function request(route, stamp) {

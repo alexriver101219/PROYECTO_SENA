@@ -172,3 +172,5 @@ La constancia se descargó desde Edge. La carga y descarga de un PDF de prueba s
 - https://vercel.com/docs/project-configuration/vercel-json
 - https://vercel.com/docs/functions/runtimes/node-js/node-js-versions
 - https://vercel.com/docs/functions/limitations
+
+La revisión documental del **02/12/2026** corrige salud y pensión al **4 % cada una en ambas quincenas**, conservando los netos. Incluye informe técnico, manual, presentación PowerPoint/PDF, notas, guía y ZIP. Los enlaces públicos se conservan; las campañas de calidad de noviembre mantienen sus resultados originales. [Descargas y verificación](https://alexriver101219.github.io/PROYECTO_SENA/actualizaciones/2026-12-02/nomina.html).

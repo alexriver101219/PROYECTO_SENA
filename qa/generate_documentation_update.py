@@ -1,4 +1,4 @@
-"""Edición documental 15/11/2026. No lee contraseñas, sesiones ni .env."""
+"""Documentación del 15/11 con corrección de nómina del 02/12. Sin credenciales."""
 import hashlib
 import io
 import json
@@ -25,6 +25,9 @@ from deliverable_paths import local_report_name
 ROOT = Path(__file__).resolve().parent.parent
 rl_config.useA85 = False
 DATE = '2026-11-15'
+REVISION_DATE = '2026-12-02'
+PAYROLL_COMMIT = 'f1d34279cf23f43bea65ff0acae657f70bdd5902'
+PAYROLL_URL = 'https://alexriver101219.github.io/PROYECTO_SENA/actualizaciones/2026-12-02/nomina.html'
 TECHNICAL_ONLY = '--technical-only' in sys.argv
 OUT = ROOT / 'output/pdf'
 MANUAL = ROOT / 'docs/manual' / DATE
@@ -84,8 +87,7 @@ proof = {
     'historicalEvidence': {'previousReportDate': '2026-11-14', 'reportDate': DATE, 'newK6Run': True, 'newZAPRun': True, 'newBackupRun': False},
     'publicContent': 'Sin contraseñas, tokens, correos de empleados, documentos personales ni respaldos.'
 }
-if not TECHNICAL_ONLY:
-    (EVIDENCE / 'verificacion.json').write_text(json.dumps(proof, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+# La evidencia de noviembre conserva su fecha y resultados originales.
 
 NAVY, TEAL, INK, PALE = [colors.HexColor(value) for value in ['#142c45', '#087f80', '#26374a', '#eef5f8']]
 pdfmetrics.registerFont(TTFont('Segoe', 'C:/Windows/Fonts/segoeui.ttf'))
@@ -140,7 +142,7 @@ def chrome(title, pagesize, institutional=False):
             c.drawImage(str(HEADER_LOGO), w - 31 * mm, h - 13 * mm, 13 * mm, 11 * mm, preserveAspectRatio=True, mask='auto')
         c.setStrokeColor(TEAL); c.line(16 * mm, 14 * mm, w - 16 * mm, 14 * mm)
         c.setFillColor(INK); c.setFont('Segoe', 8)
-        footer = 'SENA 2026 | Ficha 3186701 | Alexander Rivera Sánchez' if institutional else 'Edición vigente: 15/11/2026 | Empleado y administrador'
+        footer = 'SENA 2026 | Ficha 3186701 | Alexander Rivera Sánchez' if institutional else 'Revisión: 02/12/2026 | Empleado y administrador'
         c.drawString(16 * mm, 9 * mm, footer)
         if institutional:
             c.drawImage(str(HEADER_LOGO), w - 38 * mm, 5 * mm, 8 * mm, 7 * mm, preserveAspectRatio=True, mask='auto')
@@ -159,7 +161,7 @@ def mp(title, items):
     manual.extend([p(title, 'HeadS'), *items])
 
 mp('Manual de usuario', [figure(LOGO, 65), p('SESHA APP', 'TitleS'), p('Acceso, documentos, desprendibles quincenales y solicitudes de personal.'),
-    p('<b>Edición:</b> 15 de noviembre de 2026. <b>Aplicación:</b> <link href="https://sesha-app.vercel.app" color="#087f80">sesha-app.vercel.app</link>.'),
+    p('<b>Revisión:</b> 2 de diciembre de 2026. Salud 4 % y pensión 4 % en cada quincena, conservando los netos. <b>Aplicación:</b> <link href="https://sesha-app.vercel.app" color="#087f80">sesha-app.vercel.app</link>.'),
     table([['Sección', 'Contenido'], ['1 y 2', 'Obtener una cuenta, ingresar y cambiar la contraseña'], ['3 a 5', 'Documentos, constancia laboral y desprendible quincenal'],
         ['6 y 7', 'Datos del formulario, permisos, ajuste de nómina y soporte PDF'], ['8 y 9', 'Revisión administrativa y gestión del directorio'], ['10 y 11', 'Ayuda, seguridad y alcance de esta edición']], [MW * .18, MW * .82]),
     Spacer(1, 9), p('El administrador crea las cuentas de acceso. El empleado consulta su información y radica sus propios trámites. Las credenciales se entregan por un canal privado.')])
@@ -196,11 +198,11 @@ mp('4. Descargar el desprendible quincenal', [
     p('1. Abre <b>Documentos &gt; Desprendible de nómina</b>. 2. Elige mes y quincena. 3. Revisa asignación mensual, devengado, deducciones y total a pagar. 4. Pulsa <b>Descargar desprendible</b>.'),
     table([['Dato', 'Interpretación'], ['Asignación mensual neta', 'Valor mensual configurado para tu cargo. El neto de cada quincena corresponde a la mitad.'],
         ['Primera / segunda quincena', 'Del 1 al 15 / del 16 al último día del mes. Solo se permiten cortes finalizados.'],
-        ['Devengado y deducciones', 'Se calcula una base para mantener el neto acordado. Salud 2 % y pensión 2 % sobre ese devengado, con redondeo individual al peso.'],
+        ['Devengado y deducciones', 'Se calcula una base para mantener el neto acordado. Salud 4 % y pensión 4 % sobre el devengado de cada quincena, con redondeo individual al peso.'],
         ['Pago informado', 'Transferencia a cuenta del empleado en Bancolombia. La aplicación muestra el medio informado por SESHA; no confirma una transacción bancaria.']], [MW * .25, MW * .75]),
     p('Ejemplo de un cargo con asignación mensual neta de $3.200.000', 'SubS'),
-    table([['Devengado quincenal', 'Salud (2 %)', 'Pensión (2 %)', 'Total deducciones', 'Total a pagar'], ['$1.666.666', '$33.333', '$33.333', '$66.666', '$1.600.000']], [MW / 5] * 5),
-    Spacer(1, 8), p('El 15/11/2026 está disponible la primera quincena de noviembre; la segunda todavía no ha finalizado. Si ingresaste durante el período, solicita revisión de los días trabajados. Las tasas del comprobante son una configuración solicitada y no sustituyen la liquidación legal de aportes. No incluye recargos, horas extra, auxilios ni novedades.', 'SmallS')])
+    table([['Devengado quincenal', 'Salud (4 %)', 'Pensión (4 %)', 'Total deducciones', 'Total a pagar'], ['$1.739.130', '$69.565', '$69.565', '$139.130', '$1.600.000']], [MW / 5] * 5),
+    Spacer(1, 8), p('Corrección del 02/12/2026: ambos descuentos son del 4 % en la primera y en la segunda quincena; no se dividen nuevamente entre dos. Solo se permiten cortes finalizados. Si ingresaste durante el período, solicita revisión de los días trabajados. No incluye recargos, horas extra, auxilios ni novedades.', 'SmallS')])
 
 salary_rows = [
     ['Guarda de seguridad', '$2.600.000', '2x2x2'], ['Supervisor / supervisor de medios tecnológicos', '$3.200.000', '2x2x2'],
@@ -258,13 +260,13 @@ mp('10. Resolver incidencias y proteger el acceso', [
     Spacer(1, 10), p('Utiliza una contraseña propia y mantenla privada. Cierra la sesión en equipos compartidos. No publiques listados de acceso, datos personales ni archivos de respaldo en el portal de informes.')])
 
 mp('11. Versión y alcance de esta guía', [
-    p('Esta edición describe la versión de SESHA publicada en Vercel el <b>15/11/2026</b>, con desprendibles quincenales y el nuevo formato de solicitudes. Las instrucciones se contrastaron con el código y con una nueva campaña funcional, de rendimiento y seguridad.'),
+    p('Esta guía incorpora la corrección publicada el <b>02/12/2026</b>: salud 4 % y pensión 4 % por quincena, conservando los netos. Pasaron 119 pruebas de backend y 33 de interfaz, además de seis comprobaciones de nómina y PDF en producción para ambas quincenas de tres cargos. La campaña de rendimiento y seguridad documentada conserva su fecha del <b>15/11/2026</b>.'),
     p('Las dos imágenes de acceso proceden del 14/11/2026 y contienen campos vacíos. Los nuevos formularios se explican mediante tablas; no se presentan capturas históricas como evidencia visual de la versión actual.'),
-    p(f"La nueva campaña aprobó {FC['backend']['passed']} pruebas de backend, {FC['frontend']['passed']} de interfaz y {FC['http']['passed']} verificaciones HTTP, incluidas fechas, N/A, soporte y nómina. Las escrituras de prueba se realizaron con datos sintéticos en MongoDB temporal. El sitio publicado se contrastó con lecturas y entradas inválidas sin escrituras de negocio."),
+    p(f"La campaña del 15/11/2026 aprobó {FC['backend']['passed']} pruebas de backend, {FC['frontend']['passed']} de interfaz y {FC['http']['passed']} verificaciones HTTP, incluidas fechas, N/A, soporte y nómina. Las escrituras de prueba se realizaron con datos sintéticos en MongoDB temporal. El sitio publicado se contrastó con lecturas y entradas inválidas sin escrituras de negocio."),
     p('Se repitieron k6 local y ZAP local y autenticado en Vercel; los resultados y límites están en los informes de pruebas del 15/11. No se completó una nueva revisión visual del navegador, una campaña móvil ni un nuevo respaldo; las evidencias anteriores conservan su fecha.'),
     p('Documentación complementaria', 'SubS'),
     p('<link href="https://alexriver101219.github.io/PROYECTO_SENA/" color="#087f80">Portal de manual e informes</link>'),
-    p('<link href="https://github.com/alexriver101219/PROYECTO_SENA/blob/4fdbd9686367fbada6aee3c62761e0ded956e5bc/NOMINA.md" color="#087f80">Criterios de los desprendibles</link>'),
+    p(f'<link href="https://github.com/alexriver101219/PROYECTO_SENA/blob/{PAYROLL_COMMIT}/NOMINA.md" color="#087f80">Criterios de los desprendibles, corrección del 02/12/2026</link>'),
     p('<link href="https://github.com/alexriver101219/PROYECTO_SENA/blob/4fdbd9686367fbada6aee3c62761e0ded956e5bc/SOLICITUDES.md" color="#087f80">Flujo y controles de solicitudes</link>'),
     p('La guía no contiene credenciales. Para obtener ayuda sobre tus datos o un trámite concreto, utiliza el canal interno autorizado de SESHA.', 'SmallS')])
 
@@ -277,8 +279,8 @@ if not TECHNICAL_ONLY:
     shutil.copy2(manual_target, MANUAL / manual_target.name)
 manual_meta = {'date': DATE, 'title': 'Manual de usuario de SESHA APP', 'file': manual_target.name, 'pages': len(manual_reader.pages),
     'bytes': manual_target.stat().st_size, 'sha256': hashlib.sha256(manual_target.read_bytes()).hexdigest(),
-    'applicationChangesPublished': True, 'applicationCommit': APP_COMMIT, 'evidence': '../../actualizaciones/2026-11-15/verificacion.json',
-    'revision': 'Campaña completa de pruebas repetidas',
+    'applicationChangesPublished': True, 'applicationCommit': PAYROLL_COMMIT, 'evidence': '../../actualizaciones/2026-12-02/verificacion.json',
+    'revision': 'Salud 4 % y pensión 4 % en ambas quincenas, con netos conservados', 'revisionDate': REVISION_DATE,
     'currentSections': ['Acceso y contraseña', 'Constancia y PDF', 'Desprendible quincenal', 'Permisos y ajuste de nómina', 'Revisión administrativa', 'Ayuda y seguridad'],
     'historicalScreenshotsDate': '2026-11-14', 'newBrowserVisualReview': False}
 if not TECHNICAL_ONLY:
@@ -294,8 +296,8 @@ def tp(title, items):
 
 tp('Informe técnico consolidado', [Spacer(1, 12), figure(LOGO, 67), Spacer(1, 15), p('Evolución, seguridad y validación de SESHA APP', 'TitleS'),
     p('<b>Aprendiz:</b> Alexander Rivera Sánchez<br/><b>Instructor:</b> Alexander Mosquera Aguirre<br/><b>Ficha:</b> 3186701<br/><b>Institución:</b> SENA 2026'),
-    p('<b>Fecha de corte:</b> 15 de noviembre de 2026.<br/><b>Periodo documentado:</b> 27/07/2026 a 15/11/2026, más una captura histórica sin fecha.'),
-    p('La parte I presenta el estado vigente y la campaña repetida del 15/11. La parte II conserva la edición del 14/11 como anexo histórico, incluidas sus pruebas fallidas, capturas y referencias.'),
+    p('<b>Revisión de nómina:</b> 2 de diciembre de 2026.<br/><b>Campaña de calidad:</b> 15 de noviembre de 2026. El período histórico y sus capturas conservan sus fechas originales.'),
+    p('La parte I incorpora salud 4 % y pensión 4 % por quincena, sin cambiar los netos acordados. La campaña de calidad conserva el corte del 15/11. La parte II conserva íntegra la edición del 14/11, con sus pruebas fallidas, capturas y referencias.'),
     p('Resumen', 'SubS'), p(f"La aplicación incorpora desprendibles quincenales privados y solicitudes de personal con identidad del servidor, fechas y soporte opcional. La nueva campaña registra {TOTAL} comprobaciones funcionales locales aprobadas. k6: {capacity}. ZAP local: {risks(ZS)}. ZAP en Vercel, ensayo inicial: {risks(remote_campaign)}. {'Revalidación posterior de CORS: cinco instancias a cero en cinco rutas públicas. ' if CORS_REVIEW else ''}Estos resultados se limitan al entorno y casos ejecutados, sin certificar seguridad absoluta ni capacidad de producción."),
     p('Presentación con alineación izquierda y elementos institucionales; referencias según APA 7. Las fechas operativas corresponden a America/Bogota.', 'SmallS')])
 
@@ -316,8 +318,8 @@ tp('Arquitectura y mantenimiento de cuentas', [
 
 tp('Desprendibles quincenales', [
     p('La identidad se toma de la sesión y del perfil laboral activo vinculado en MongoDB. El cliente solo selecciona mes y quincena. Las rutas privadas GET /api/documentos/nomina y /api/documentos/nomina/pdf rechazan parámetros de identidad o importes, cortes abiertos y períodos anteriores al ingreso (SESHA APP, 2026a).'),
-    p('Cálculo y período', 'SubS'), p('Los valores por cargo son netos mensuales configurados por el propietario. El neto quincenal es su mitad. Se busca un devengado entero que satisfaga devengado - salud - pensión = neto; cada deducción es el 2 % del devengado, redondeada individualmente al peso.'),
-    table([['Ejemplo de supervisor', 'COP'], ['Asignación mensual neta', '3.200.000'], ['Devengado quincenal', '1.666.666'], ['Salud / pensión', '33.333 / 33.333'], ['Total deducciones', '66.666'], ['Total quincenal a pagar', '1.600.000']], [TW * .63, TW * .37]),
+    p('Cálculo y período', 'SubS'), p('Corrección del 02/12/2026: se conservan los netos mensuales por cargo y su mitad en cada quincena. Se calcula un devengado entero que satisfaga devengado - salud - pensión = neto. Salud y pensión son del 4 % cada una sobre el devengado de ambas quincenas, con redondeo individual al peso.'),
+    table([['Ejemplo de supervisor', 'COP'], ['Asignación mensual neta', '3.200.000'], ['Devengado quincenal', '1.739.130'], ['Salud / pensión (4 % cada una)', '69.565 / 69.565'], ['Total deducciones', '139.130'], ['Total quincenal a pagar', '1.600.000']], [TW * .63, TW * .37]),
     Spacer(1, 8), p('La primera quincena comprende 1-15 y la segunda 16-fin de mes. Se valida el cierre con la fecha de Bogotá y se contemplan febrero y años bisiestos. El ingreso dentro del período exige revisión de los días trabajados.'),
     p('Límites de la funcionalidad', 'SubS'), p('La base se calcula desde el neto acordado; no es un básico contractual histórico almacenado. Las tasas configuradas no sustituyen la liquidación legal de aportes. No se liquidan recargos, extras ni novedades, y no existe integración bancaria. Bancolombia y la transferencia son información suministrada por SESHA, sin confirmación de transacción.'),
     p('La programación 2x2x2 describe dos turnos diurnos de 12 h, dos nocturnos de 12 h y dos descansos. El personal administrativo, técnico y tecnólogo configura lunes a viernes. No se inventan fechas de asistencia.', 'SmallS')])
@@ -368,10 +370,10 @@ if CORS_REVIEW:
 
 tp('Conclusiones y referencias de la actualización', [
     p('La ampliación conserva el control de identidad en el servidor y conecta la radicación con MongoDB. El formulario unifica datos personales, fechas y soportes, mientras el historial distingue consulta del empleado y decisión administrativa.'),
-    p('El desprendible respeta el neto mensual configurado, divide el pago por quincena y presenta devengado y deducciones conciliados. Su alcance debe comunicarse con claridad: tasas solicitadas, ausencia de liquidación de novedades y sin confirmación bancaria.'),
+    p('El desprendible conserva el neto mensual y aplica salud 4 % y pensión 4 % sobre el devengado de cada quincena. La corrección del 02/12 pasó 119 pruebas de backend, 33 de interfaz y seis consultas autenticadas con PDF en producción. No liquida novedades ni confirma transferencias bancarias.'),
     p(f"Las {TOTAL} comprobaciones locales y la revisión acotada de producción respaldan los casos ejecutados. k6 confirmó {capacity.lower()}; las etapas fallidas se conservan. ZAP local y Vercel mantienen los riesgos observados sin atribuirles una cobertura total. Siguen pendientes la revisión visual completa, una liquidación histórica de novedades y medir capacidad de producción."),
     p('Referencias', 'SubS'),
-    p('SESHA APP. (2026a, 15 de noviembre). <i>Desprendible de nómina de SESHA</i> [Documentación técnica]. GitHub. <link href="https://github.com/alexriver101219/PROYECTO_SENA/blob/4fdbd9686367fbada6aee3c62761e0ded956e5bc/NOMINA.md" color="#087f80">NOMINA.md, versión verificada</link>.', 'RefS'),
+    p(f'SESHA APP. (2026a, 2 de diciembre). <i>Desprendible de nómina de SESHA</i> [Documentación técnica]. GitHub. <link href="https://github.com/alexriver101219/PROYECTO_SENA/blob/{PAYROLL_COMMIT}/NOMINA.md" color="#087f80">NOMINA.md, versión corregida</link>. <link href="{PAYROLL_URL}" color="#087f80">Verificación de la corrección</link>.', 'RefS'),
     p('SESHA APP. (2026b, 15 de noviembre). <i>Solicitudes de los empleados</i> [Documentación técnica]. GitHub. <link href="https://github.com/alexriver101219/PROYECTO_SENA/blob/4fdbd9686367fbada6aee3c62761e0ded956e5bc/SOLICITUDES.md" color="#087f80">SOLICITUDES.md, versión verificada</link>.', 'RefS'),
     p('SESHA APP. (2026c, 15 de noviembre). <i>Verificación de la actualización documental y funcional</i> [Resumen sanitizado de evidencias]. GitHub Pages. <link href="https://alexriver101219.github.io/PROYECTO_SENA/actualizaciones/2026-11-15/verificacion.json" color="#087f80">Evidencia agregada del 15/11/2026</link>.', 'RefS'),
     p('SESHA APP. (2026d, 15 de noviembre). <i>Resultados de la campaña repetida de pruebas</i> [Conjunto de datos]. GitHub Pages. <link href="https://alexriver101219.github.io/PROYECTO_SENA/pruebas/2026-11-15/resultados.json" color="#087f80">Funcionales, k6 y ZAP local</link>; <link href="https://alexriver101219.github.io/PROYECTO_SENA/pruebas/2026-11-15/zap-vercel-resultados.json" color="#087f80">ZAP autenticado en Vercel</link>.', 'RefS'),
@@ -390,7 +392,7 @@ current_reader = PdfReader(current_part)
 assert len(current_reader.pages) == (10 if CORS_REVIEW else 9), f'Revisar paginación técnica: {len(current_reader.pages)}'
 writer = PdfWriter()
 writer.append(current_reader, import_outline=False)
-writer.add_outline_item(title='Parte I - Estado vigente al 15/11/2026', page_number=0)
+writer.add_outline_item(title='Parte I - Nómina revisada al 02/12/2026 y campaña del 15/11/2026', page_number=0)
 writer.add_outline_item(title='Parte II - Anexo histórico del 14/11/2026', page_number=len(current_reader.pages) - 1)
 for index, page in enumerate(historical.pages):
     overlay = io.BytesIO()
@@ -399,7 +401,7 @@ for index, page in enumerate(historical.pages):
     c.setFillColor(NAVY); c.setFont('Segoe', 6)
     c.drawCentredString(float(page.mediabox.width) / 2, 4, f'ANEXO HISTÓRICO | Corte 14/11/2026 | Página original {index + 1} de 36 | Estado vigente: parte I')
     c.save(); writer.add_page(page); writer.pages[-1].merge_page(PdfReader(overlay).pages[0])
-writer.add_metadata({'/Title': 'SESHA APP - Informe técnico consolidado actualizado al 15/11/2026', '/Author': 'Alexander Rivera Sánchez',
+writer.add_metadata({'/Title': 'SESHA APP - Informe técnico consolidado revisado al 02/12/2026', '/Author': 'Alexander Rivera Sánchez',
     '/Subject': 'Parte vigente y anexo histórico conservado; SENA 2026, ficha 3186701'})
 tech_name = 'informe-tecnico-consolidado-sesha.pdf'
 tech_target = OUT / local_report_name(tech_name)
@@ -412,7 +414,8 @@ technical_meta = {'date': DATE, 'title': 'Informe técnico consolidado de SESHA 
     'bytes': tech_target.stat().st_size, 'sha256': hashlib.sha256(tech_target.read_bytes()).hexdigest(),
     'period': '27/07/2026 a 15/11/2026, más una captura histórica sin fecha', 'tables': 16 if CORS_REVIEW else 15, 'historicalTables': 10,
     'historicalCaptures': 8, 'nonfunctionalReportCaptures': 6, 'author': 'Alexander Rivera Sánchez', 'instructor': 'Alexander Mosquera Aguirre',
-    'ficha': '3186701', 'applicationCommit': APP_COMMIT, 'format': 'Referencias APA 7, alineación izquierda y elementos institucionales.',
+    'ficha': '3186701', 'applicationCommit': PAYROLL_COMMIT, 'campaignApplicationCommit': APP_COMMIT, 'revisionDate': REVISION_DATE,
+    'payrollCorrectionEvidence': '../../actualizaciones/2026-12-02/verificacion.json', 'format': 'Referencias APA 7, alineación izquierda y elementos institucionales.',
     'note': f'Parte vigente de {len(current_reader.pages)} páginas con campaña funcional, k6, ZAP y cierre de CORS; entrega histórica íntegra de 36 páginas rotulada.',
     'corsRevalidation': {'commit': CORS_REVIEW['commit'], 'instancesBefore': 5, 'instancesAfter': 0, 'httpChecks': 42} if CORS_REVIEW else None,
     'evidence': '../../actualizaciones/2026-11-15/verificacion.json'}

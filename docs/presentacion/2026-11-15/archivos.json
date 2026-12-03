@@ -7,28 +7,30 @@
   "files": [
     {
       "file": "guia-ensayo.html",
-      "bytes": 15951,
-      "sha256": "7cec15c35564216c7e710f116a537c399961e7ab1e8fcb80dbe448562da8b6b9"
+      "bytes": 16063,
+      "sha256": "e4ca7cf938f2fd4659a63b54433ee68d25a6e82dca8f7080eabd389c602958ea"
     },
     {
       "file": "revision-seguridad.json",
-      "bytes": 802,
-      "sha256": "4f82ecb87b04bc71f557744c782d9521439985774e841c11f271c23e0d91251b"
+      "bytes": 1154,
+      "sha256": "80aee20ee2597849fde752367503094a8874bf8942b7f69d29abac3894f5e7d3"
     },
     {
       "file": "SESHA-paquete-exposicion.zip",
-      "bytes": 10349333,
-      "sha256": "683a73fbbaf6765433f929381226118464453c236731bc48e18611a16b662051"
+      "bytes": 10351627,
+      "sha256": "f82b20d17286ca8ac9fba5abec7d3e6f4fda4698f0f49410d28675fbc1bf9514"
     },
     {
       "file": "SESHA-sustentacion-final.pdf",
-      "bytes": 8573224,
-      "sha256": "ec7b997bcbabc6588dc17b43b03a837ac7b7d62328be9d7dd04f7c4ff4761c8d"
+      "bytes": 8573694,
+      "sha256": "c2ba7a675c4a0465c8af55649c2cf641835c02a0e67d01f99eb8f4f61c572b65"
     },
     {
       "file": "SESHA-sustentacion-final.pptx",
-      "bytes": 2088588,
-      "sha256": "e4820aa45b8333e13c62cfb8f770457d16db1cb10eb6c9e571de319ede4cf9d6"
+      "bytes": 2089790,
+      "sha256": "da4f5899ea6594545e8499e463434731abaae8f5ccbcba50ab519997056fa496"
     }
-  ]
+  ],
+  "revisionDate": "2026-12-02",
+  "revision": "Nómina: salud 4 % y pensión 4 % en cada quincena"
 }

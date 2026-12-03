@@ -21,5 +21,15 @@
       16,
       21
     ]
+  },
+  "payrollUpdate": {
+    "date": "2026-12-02",
+    "pdfSha256": "c2ba7a675c4a0465c8af55649c2cf641835c02a0e67d01f99eb8f4f61c572b65",
+    "pptxSha256": "da4f5899ea6594545e8499e463434731abaae8f5ccbcba50ab519997056fa496",
+    "contentSlidesUpdated": [
+      13
+    ],
+    "healthPercent": 4,
+    "pensionPercent": 4
   }
 }
